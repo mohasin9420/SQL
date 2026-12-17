@@ -32,3 +32,41 @@ DROP TABLE   table_name;
 INSERT INTO table_name (col1, col2) VALUES (val1, val2);
 UPDATE      table_name SET col1 = val1 WHERE condition;
 DELETE FROM table_name WHERE condition;
+
+-- ============================================================================
+-- PART A: DAY 01 — QUERY CODING ORDER (DQL)
+-- ============================================================================
+SELECT DISTINCT TOP N
+    column_1,
+    AGGREGATE_FUNCTION(column_2)
+FROM table_name
+WHERE row_filter_condition
+GROUP BY column_1
+HAVING group_filter_condition
+ORDER BY column_1 ASC | DESC;
+
+-- ============================================================================
+-- PART B: DAY 02 — SCHEMA STRUCTURE (DDL) & DATA MODIFICATION (DML)
+-- ============================================================================
+-- DDL: CREATE, ALTER, TRUNCATE, DROP
+CREATE TABLE table_name (column_name DATA_TYPE CONSTRAINT);
+ALTER TABLE  table_name ADD | ALTER COLUMN | DROP COLUMN ...;
+TRUNCATE TABLE table_name;
+DROP TABLE   table_name;
+
+-- DML: INSERT, UPDATE, DELETE
+INSERT INTO table_name (col1, col2) VALUES (val1, val2);
+UPDATE      table_name SET col1 = val1 WHERE condition;
+DELETE FROM table_name WHERE condition;
+
+# Day 03: T-SQL Operators & Basic Joins — 34 Step-by-Step Questions
+
+This challenge covers core **T-SQL Operators** (arithmetic, comparison, logical, filter, pattern, and null-handling) and **Basic Joins** (`INNER`, `LEFT`, `RIGHT`, `FULL OUTER`, and multi-table chaining) in **Microsoft SQL Server** using `ecommerce_joins_db`.
+
+
+-- Day 03 Core Syntax Box: Operators & Basic Joins
+SELECT col1, col2
+FROM table_a AS a
+INNER | LEFT | RIGHT | FULL OUTER JOIN table_b AS b
+    ON a.key_col = b.key_col
+WHERE condition_1 AND (condition_2 OR condition_3);
