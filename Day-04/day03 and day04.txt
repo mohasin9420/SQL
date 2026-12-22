@@ -1,0 +1,127 @@
+Day 03: Operators & Basic Joins (Q1–Q34)
+Level 1: Simple Single-Table Operators (Q1–Q10)
+Simple Addition (+): Show order_id, shipping_fee, and shipping_fee + 50 as updated_shipping from orders.
+
+Simple Subtraction (-): Show order_id, shipping_fee, discount_amount, and shipping_fee - discount_amount from orders.
+
+Simple Multiplication (*): Show product_name, unit_price, and unit_price * 2 as price_for_two from products.
+
+Simple Division (/): Show product_name, stock_qty, and stock_qty / 2 from products.
+
+Modulo (%): Show all rows from orders where order_id % 2 = 0 (even order IDs).
+
+Equals (=): Show all customers whose city is 'Mumbai'.
+
+Not Equals (!= or <>): Show all orders whose status is not 'Cancelled'.
+
+Greater Than (>): Show all products where unit_price > 2000.
+
+Less Than or Equal (<=): Show all products where stock_qty <= 10.
+
+Column vs. Column: Show all orders where shipping_fee > discount_amount.
+
+Level 2: Simple Logical & Filter Operators (Q11–Q22)
+AND: Show customers who live in 'Mumbai' AND are in the 'West' region.
+
+OR: Show customers who live in 'Mumbai' OR 'Delhi'.
+
+AND + OR with Parentheses: Show orders where status = 'Delivered' AND (shipping_fee = 0 OR discount_amount > 200).
+
+NOT: Show all products that are NOT in the 'Books' category.
+
+IN: Show all customers whose city is in ('Mumbai', 'Pune', 'Jaipur').
+
+NOT IN: Show all orders whose status is NOT IN ('Cancelled', 'Pending').
+
+BETWEEN: Show all products with unit_price between 1000 and 5000.
+
+NOT BETWEEN: Show all orders with shipping_fee NOT between 50 and 150.
+
+LIKE (%): Show all products whose product_name starts with 'Smart'.
+
+LIKE (_): Show all products whose sku_code matches 'PRD-0_5'.
+
+IS NULL: Show all orders where customer_id IS NULL (guest orders).
+
+IS NOT NULL & COALESCE: Show order_id and COALESCE(discount_amount, 0) as final_discount for all orders.
+
+Level 3: Simple 2-Table, 3-Table & 4-Table Joins (Q23–Q34)
+Basic INNER JOIN (Customers & Orders): Join customers and orders on customer_id. Show full_name, order_id, and order_date.
+
+Basic INNER JOIN (Orders & Order Items): Join orders and order_items on order_id. Show order_id, order_date, product_id, and quantity.
+
+Basic INNER JOIN (Order Items & Products): Join order_items and products on product_id. Show order_id, product_name, quantity, and unit_price.
+
+INNER JOIN + WHERE: Join customers and orders, and show only orders where status = 'Delivered'.
+
+Basic LEFT JOIN (Customers & Orders): Use LEFT JOIN from customers to orders. Show full_name and order_id.
+
+LEFT JOIN (Products & Order Items): Use LEFT JOIN from products to order_items. Show product_name and order_id.
+
+Basic RIGHT JOIN (Customers & Orders): Use RIGHT JOIN from customers to orders. Show full_name and order_id.
+
+RIGHT JOIN + WHERE: Same as Q29, filtered to orders placed on or after '2026-03-01'.
+
+Basic FULL OUTER JOIN: Join customers and orders using FULL OUTER JOIN. Show full_name, customer_id, and order_id.
+
+Calculation Inside INNER JOIN: Join order_items and products to display product_name, quantity, unit_price, and quantity * unit_price as line_total.
+
+3-Table INNER JOIN: Chain orders -> order_items -> products to show order_id, order_date, product_name, and quantity.
+
+4-Table INNER JOIN: Chain customers -> orders -> order_items -> products to show full_name, product_name, quantity, and status.
+
+Day 04: Anti-Joins, Special Joins, Set Operators & Combined Queries (Q35–Q60)
+Level 4: Anti-Joins & Special Joins (Q35–Q44)
+Left Anti-Join (Inactive Customers): Find customers who have never placed an order (customers LEFT JOIN orders + WHERE o.order_id IS NULL).
+
+Left Anti-Join (Unsold Products): Find products that have never been ordered (products LEFT JOIN order_items + WHERE oi.item_id IS NULL).
+
+Right Anti-Join (Guest Orders Only): Find orders with no matching customer account (customers RIGHT JOIN orders + WHERE c.customer_id IS NULL).
+
+Full Anti-Join (All Unmatched Rows): Show only unmatched records from both customers and orders (FULL OUTER JOIN + WHERE c.customer_id IS NULL OR o.order_id IS NULL).
+
+CROSS JOIN: Cross join customers and discount_slabs showing full_name and slab_name (all 32 combinations).
+
+Self Join (Employee & Manager): Join staff e with staff m (LEFT JOIN on e.manager_id = m.staff_id) to display employee_name, role, and manager_name.
+
+Self Join with COALESCE: Same as Q40, replacing the NULL manager name with 'Top Management'.
+
+Self Join (Customer Referral Chain): Join customers c with customers r (LEFT JOIN on c.referral_id = r.customer_id) to see who referred whom.
+
+Self Join (Same-City Staff Pairs): Find unique pairs of staff in the same city (s1.city = s2.city AND s1.staff_id < s2.staff_id).
+
+Non-Equi Join: Join products p with discount_slabs s on p.unit_price BETWEEN s.min_spend AND s.max_spend to classify each product into its price tier (slab_name).
+
+Level 5: Set Operators & Subquery Quantifiers (Q45–Q52)
+UNION: Combine city from customers and city from staff (removes duplicates).
+
+UNION ALL: Same query as Q45, keeping duplicates.
+
+INTERSECT: Find cities that exist in both customers and staff.
+
+EXCEPT: Find cities that exist in customers but not in staff.
+
+EXISTS: Retrieve customers for whom at least one order exists in orders.
+
+NOT EXISTS: Retrieve customers who have placed zero orders using NOT EXISTS.
+
+ANY: Find products whose unit_price is greater than ANY product in 'Books'.
+
+ALL: Find products whose unit_price is greater than ALL products in 'Books'.
+
+Level 6: Combined Real-World Queries (Q53–Q60)
+Total Orders per Customer (LEFT JOIN + GROUP BY): Display every customer's full_name and COUNT(o.order_id) as total_orders.
+
+Total Spend per Customer (LEFT JOIN + COALESCE + SUM): Join customers, orders, order_items, and products to show each customer's total spend (0 if none).
+
+Top 3 Best-Selling Products: Join order_items and products, group by product_name, sort by SUM(quantity) descending, and return TOP 3.
+
+Delivered Revenue by City: Join all 4 core tables, filter status = 'Delivered', group by city, and show total revenue per city.
+
+Manager Team Size (Self Join + HAVING): Join staff to managers, group by manager name, and show managers with >= 2 direct reports.
+
+Guest vs. Registered Orders (CASE WHEN + LEFT JOIN): Count how many orders are 'Registered' vs. 'Guest'.
+
+Products Never Bought in West Region (NOT EXISTS + Join): Find all products never ordered by a customer from the 'West' region.
+
+Final Boss Query (Days 1–4 Combined): Using SELECT DISTINCT TOP 3, 4-table JOIN, WHERE (IN, BETWEEN, IS NOT NULL), GROUP BY, HAVING, and ORDER BY, find the top 3 product categories by total revenue from referred customers (referral_id IS NOT NULL) in 'West' or 'South' regions during Q1 2026 where total units sold >= 2.
