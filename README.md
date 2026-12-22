@@ -70,3 +70,19 @@ FROM table_a AS a
 INNER | LEFT | RIGHT | FULL OUTER JOIN table_b AS b
     ON a.key_col = b.key_col
 WHERE condition_1 AND (condition_2 OR condition_3);
+
+---
+
+### Day 04: Anti-Joins, Special Joins & Set Operators — 26 Practice Questions
+**Folder:** [`./Day-04`](./Day-04) | **Questions Solved:** `26 / 26` | **Database:** `ecommerce_joins_db`
+
+
+-- Anti-Join, Self Join & Set Operator Blueprint
+SELECT a.col1, b.col2
+FROM table_a AS a
+LEFT JOIN table_b AS b ON a.key_col = b.key_col
+WHERE b.key_col IS NULL;
+
+SELECT city FROM customers
+UNION | UNION ALL | INTERSECT | EXCEPT
+SELECT city FROM staff;
