@@ -86,3 +86,18 @@ WHERE b.key_col IS NULL;
 SELECT city FROM customers
 UNION | UNION ALL | INTERSECT | EXCEPT
 SELECT city FROM staff;
+
+---
+
+### Day 05: T-SQL Functions, Formatting & Null Handling — 35 Practice Questions
+**Folder:** [`./Day-05`](./Day-05) | **Questions Solved:** `35 / 35` | **Database:** `sql_functions_db`
+
+
+-- String, Number, Date/Time, Conversion & Null Handling Blueprint
+SELECT
+    UPPER(TRIM(customer_name))                     AS clean_name,
+    ROUND(quantity * unit_price, 2)                AS rounded_total,
+    DATEDIFF(DAY, order_date, ship_date)           AS days_to_ship,
+    CONVERT(VARCHAR(10), order_date, 103)          AS dd_mm_yyyy,
+    COALESCE(NULLIF(TRIM(notes), ''), 'No Notes')  AS clean_notes
+FROM raw_orders;
