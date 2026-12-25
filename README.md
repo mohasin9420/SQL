@@ -101,3 +101,24 @@ SELECT
     CONVERT(VARCHAR(10), order_date, 103)          AS dd_mm_yyyy,
     COALESCE(NULLIF(TRIM(notes), ''), 'No Notes')  AS clean_notes
 FROM raw_orders;
+
+
+# Day 06: T-SQL `CASE WHEN`, Window Functions & Interview Patterns — 40 Practice Questions
+
+This challenge covers **`CASE WHEN` & Conditional Aggregation**, **Window Aggregates (`OVER`, `PARTITION BY`, `ROWS` vs. `RANGE`)**, **Ranking Functions (`ROW_NUMBER`, `RANK`, `DENSE_RANK`, `NTILE`)**, **Value Functions (`LAG`, `LEAD`, `FIRST_VALUE`, `LAST_VALUE`)**, and classic **SQL Interview Patterns** in **Microsoft SQL Server (T-SQL)** using `window_interview_db`.
+
+
+-- Day 06 Core Syntax Box: CASE WHEN & Window Functions
+SELECT
+    emp_name,
+    department,
+    salary,
+    CASE
+        WHEN salary >= 105000 THEN 'High'
+        WHEN salary >= 80000  THEN 'Medium'
+        ELSE 'Entry'
+    END AS salary_band,
+    DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS dept_rank,
+    LAG(salary, 1, 0) OVER (PARTITION BY department ORDER BY salary DESC) AS prev_salary,
+    SUM(salary) OVER (PARTITION BY department ORDER BY emp_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total
+FROM emp_salaries;
